@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proof Checking in Deep Learning - Digital Forensics Evidence Verifier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-group">
+                <div class="shield-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Proof Checking in Deep Learning</h1>
+                    <p class="subtitle">Multi-Modal Digital Forensics Evidence Verification Engine</p>
+                </div>
+            </div>
+            <div class="system-status">
+                <span class="status-dot online" id="statusDot"></span>
+                <span class="status-text" id="statusText">System Ready</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="workspace-grid">
+            
+            <!-- Left Column: Input Controls & Presets -->
+            <section class="input-panel card">
+                <div class="panel-header">
+                    <h2><span class="step-num">1</span> Evidence Submissions</h2>
+                    <p>Upload suspect image and enter witness/suspect statements</p>
+                </div>
+
+                <!-- Presets Bar -->
+                <div class="presets-section">
+                    <label class="section-label">Quick Demo Case Presets:</label>
+                    <div class="preset-buttons" id="presetButtons">
+                        <button type="button" class="preset-btn" onclick="loadPreset('preset_authentic')">
+                            <span class="badge green">Case #101</span> Authentic Case
+                        </button>
+                        <button type="button" class="preset-btn" onclick="loadPreset('preset_forged')">
+                            <span class="badge red">Case #204</span> Forged & Conflicting
+                        </button>
+                        <button type="button" class="preset-btn" onclick="loadPreset('preset_mixed')">
+                            <span class="badge yellow">Case #309</span> Subtle Anomalies
+                        </button>
+                    </div>
+                </div>
+
+                <form id="evidenceForm" onsubmit="handleFormSubmit(event)">
+                    
+                    <!-- Modality 1: Image Dropzone -->
+                    <div class="form-group">
+                        <div class="modality-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21 15 16 10 5 21"/>
+                            </svg>
+                            <span>Modality 1: Image Evidence (Forgery & ELA)</span>
+                        </div>
+                        
+                        <div class="dropzone" id="dropzone" onclick="document.getElementById('imageInput').click()">
+                            <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
+                            <div class="dropzone-content" id="dropzoneContent">
+                                <div class="upload-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                </div>
+                                <p class="drop-text">Drag & drop image here or <strong>browse</strong></p>
+                                <span class="drop-hint">Supports JPEG, PNG, WEBP (Max 15MB)</span>
+                            </div>
+                            <div class="image-preview-box" id="imagePreviewBox" style="display: none;">
+                                <img id="imagePreview" src="" alt="Evidence Image Preview">
+                                <button type="button" class="remove-img-btn" onclick="clearImage(event)">✕ Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modality 2: Text Statements -->
+                    <div class="form-group">
+                        <div class="modality-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>Modality 2: Suspect Statements (Consistency Check)</span>
+                        </div>
+
+                        <div id="statementsContainer" class="statements-list">
+                            <div class="statement-item">
+                                <span class="statement-num">#1</span>
+                                <textarea class="statement-input" rows="2" placeholder="Enter Statement 1 (e.g. Witness A testimony)..." required></textarea>
+                            </div>
+                            <div class="statement-item">
+                                <span class="statement-num">#2</span>
+                                <textarea class="statement-input" rows="2" placeholder="Enter Statement 2 (e.g. Suspect B testimony)..." required></textarea>
+                            </div>
+                        </div>
+
+                        <button type="button" class="add-statement-btn" onclick="addStatementField()">
+                            + Add Additional Statement
+                        </button>
+                    </div>
+
+                    <!-- Fusion Weights Config Slider -->
+                    <div class="fusion-config">
+                        <div class="config-header" onclick="toggleFusionConfig()">
+                            <span>⚙ Fusion Weight Allocation</span>
+                            <span id="weightSummary" class="mono font-sm">Image: 50% | Text: 50%</span>
+                        </div>
+                        <div class="config-body" id="configBody" style="display: none;">
+                            <div class="slider-group">
+                                <label>Image Weight: <span id="imgWeightVal">0.50</span></label>
+                                <input type="range" id="imgWeightSlider" min="0.1" max="0.9" step="0.05" value="0.5" oninput="updateWeights(this.value)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verify Submit Button -->
+                    <button type="submit" class="verify-btn" id="verifyBtn">
+                        <span class="btn-text">VERIFY EVIDENCE INTEGRITY</span>
+                        <div class="spinner" id="btnSpinner" style="display: none;"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Column: Results Dashboard -->
+            <section class="results-panel card">
+                <div class="panel-header">
+                    <h2><span class="step-num">2</span> Forensic Audit Results</h2>
+                    <p>Fused Authenticity Score, ELA Visualizer & Plain-English Report</p>
+                </div>
+
+                <!-- Empty State Placeholder -->
+                <div class="empty-results" id="emptyResults">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </div>
+                    <h3>No Analysis Run Yet</h3>
+                    <p>Select a quick demo case preset on the left or upload custom evidence to run deep learning proof checking.</p>
+                </div>
+
+                <!-- Results Output Container -->
+                <div class="results-content" id="resultsContent" style="display: none;">
+                    
+                    <!-- Authenticity Score Hero Header -->
+                    <div class="score-hero">
+                        <div class="score-gauge-container">
+                            <svg class="score-svg" viewBox="0 0 120 120">
+                                <circle class="gauge-bg" cx="60" cy="60" r="52"></circle>
+                                <circle class="gauge-fill" id="gaugeFill" cx="60" cy="60" r="52" stroke-dasharray="326.72" stroke-dashoffset="326.72"></circle>
+                            </svg>
+                            <div class="score-center">
+                                <span class="score-number" id="scoreNumber">0%</span>
+                                <span class="score-label">Authenticity</span>
+                            </div>
+                        </div>
+
+                        <div class="score-details">
+                            <div class="status-badge" id="statusBadge">AUTHENTIC</div>
+                            <h3 id="verdictTitle" class="verdict-title">HIGH AUTHENTICITY - VERIFIED EVIDENCE</h3>
+                            <p id="executiveSummary" class="exec-summary"></p>
+                        </div>
+                    </div>
+
+                    <!-- Modality Risk Breakdown Bars -->
+                    <div class="breakdown-grid">
+                        <div class="breakdown-card">
+                            <div class="b-header">
+                                <span>Modality 1: Image Tamper Risk</span>
+                                <strong id="imgRiskVal" class="mono">0%</strong>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill red" id="imgRiskBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-card">
+                            <div class="b-header">
+                                <span>Modality 2: Text Inconsistency Risk</span>
+                                <strong id="txtRiskVal" class="mono">0%</strong>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill yellow" id="txtRiskBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forensics Deep Dive Tabs -->
+                    <div class="tab-container">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" onclick="switchTab('elaTab')">🖼 Image ELA Forensics</button>
+                            <button class="tab-btn" onclick="switchTab('textTab')">📄 Statement Pair Matrix</button>
+                        </div>
+
+                        <!-- Tab 1: Image ELA Forensics -->
+                        <div class="tab-pane active" id="elaTab">
+                            <div class="ela-comparison">
+                                <div class="ela-box">
+                                    <span class="img-tag">Original Image</span>
+                                    <img id="elaOriginalImg" src="" alt="Original Image">
+                                </div>
+                                <div class="ela-box">
+                                    <span class="img-tag highlight">ELA Residual Heatmap</span>
+                                    <img id="elaHeatmapImg" src="" alt="ELA Heatmap">
+                                </div>
+                            </div>
+                            <div class="ela-metrics-bar">
+                                <div class="metric-item">
+                                    <span class="m-label">Residual Variance</span>
+                                    <span class="m-val mono" id="mVariance">-</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="m-label">Max Residual</span>
+                                    <span class="m-val mono" id="mMaxRes">-</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="m-label">Anomaly Spot Area</span>
+                                    <span class="m-val mono" id="mAnomalyPct">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Text Statement Matrix -->
+                        <div class="tab-pane" id="textTab">
+                            <div id="pairwiseList" class="pairwise-list">
+                                <!-- Dynamic Pair Cards -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plain-English Audit Report -->
+                    <div class="report-box card">
+                        <div class="report-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            <h3>Plain-English Forensic Audit Findings</h3>
+                        </div>
+
+                        <div class="report-body">
+                            <div class="primary-flag-bar">
+                                <span>Primary Triggering Factor:</span>
+                                <strong id="primaryFlagTag" class="flag-tag">None</strong>
+                            </div>
+
+                            <ul class="findings-list" id="findingsList">
+                                <!-- Dynamic findings -->
+                            </ul>
+
+                            <div class="recommendation-callout" id="recCallout">
+                                <strong>Action Recommendation:</strong>
+                                <p id="recText"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
