@@ -7,6 +7,7 @@ import torch.nn as nn
 import torchvision.models as models
 import torchvision.transforms as transforms
 from backend.metadata_forensics import metadata_extractor
+from backend.config import settings
 
 
 class ELAForensicModel(nn.Module):
@@ -36,9 +37,9 @@ class ImageForgeryDetector:
     """
     Modular Image Forgery Detector implementing ELA pre-processing and CNN feature classification.
     """
-    def __init__(self, quality=90, scale=20.0):
-        self.quality = quality
-        self.scale = scale
+    def __init__(self, quality=None, scale=None):
+        self.quality = quality if quality is not None else settings.ela_quality
+        self.scale = scale if scale is not None else settings.ela_scale
         
         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
         self.model = ELAForensicModel(pretrained=True).to(self.device)

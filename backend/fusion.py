@@ -1,12 +1,15 @@
+from backend.config import settings
+
+
 class ForensicFusionEngine:
     """
     Multi-modal Fusion Engine for Digital Forensics.
     Combines Image Forgery Probability and Text Statement Inconsistency Score
     into a unified Authenticity Score (0-100%) and generates structured plain-English audit reports.
     """
-    def __init__(self, default_weight_image: float = 0.5, default_weight_text: float = 0.5):
-        self.default_weight_image = default_weight_image
-        self.default_weight_text = default_weight_text
+    def __init__(self, default_weight_image: float = None, default_weight_text: float = None):
+        self.default_weight_image = default_weight_image if default_weight_image is not None else settings.default_weight_image
+        self.default_weight_text = default_weight_text if default_weight_text is not None else settings.default_weight_text
 
     def fuse_evidence(
         self,
@@ -39,11 +42,11 @@ class ForensicFusionEngine:
         authenticity_score = round(max(0.0, min(100.0, (1.0 - combined_risk) * 100.0)), 2)
 
         # Determine Verdict & Status Classification
-        if authenticity_score >= 80.0:
+        if authenticity_score >= settings.authentic_score_threshold:
             status = "AUTHENTIC"
             status_color = "#10B981"  # Emerald Green
             verdict_title = "HIGH AUTHENTICITY - VERIFIED EVIDENCE"
-        elif authenticity_score >= 50.0:
+        elif authenticity_score >= settings.suspicious_score_threshold:
             status = "SUSPICIOUS"
             status_color = "#F59E0B"  # Amber Yellow
             verdict_title = "ELEVATED RISK - SUSPICIOUS ANOMALIES DETECTED"

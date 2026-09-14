@@ -13,16 +13,18 @@ from backend.fusion import fusion_engine
 from backend.report_generator import report_generator
 from backend import schemas
 
+from backend.config import settings
+
 app = FastAPI(
-    title="Proof Checking in Deep Learning - Forensic Evidence Verifier",
+    title=settings.app_title,
     description="A multi-modal digital forensics system fusing Image Forgery Detection (ELA + PyTorch CNN) and Text Statement Consistency (SentenceTransformers).",
-    version="1.0.0"
+    version=settings.app_version
 )
 
-# Enable CORS for development
+# Enable CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
