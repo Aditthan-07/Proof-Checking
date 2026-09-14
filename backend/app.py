@@ -215,3 +215,68 @@ async def export_forensic_report(
         md = report_generator.generate_markdown_summary(report)
         return {"report_id": report["case_metadata"]["report_id"], "format": "markdown", "content": md}
     return JSONResponse(content=report)
+
+
+@app.post("/api/batch-verify", response_model=schemas.BatchVerificationResponse)
+async def batch_verify_evidence(payload: schemas.BatchVerificationRequest):
+    """
+    Batch endpoint to process multiple forensic evidence cases and generate comparative triage statistics.
+    """
+    if not payload.cases:
+        raise HTTPException(status_code=400, detail="At least one case is required in batch payload.")
+
+    results = []
+    auth_count = 0
+    susp_count = 0
+    forged_count = 0
+    scores = []
+
+    for item in payload.cases:
+        # Image
+        if item.image_b64:
+            raw_b64 = item.image_b64.split(",")[1] if "," in item.image_b64 else item.image_b64
+            img_bytes = base64.b64decode(raw_b64)
+            img_res = image_detector.analyze_image(img_bytes)
+        else:
+            img_res = {
+                "tamper_probability": 0.5,
+                "is_tampered": False,
+                "verdict": "No image provided for this batch item",
+                "details": "Skipped image modality analysis."
+            }
+
+        txt_res = text_checker.analyze_statements(item.statements)
+        fused = fusion_engine.fuse_evidence(
+            image_result=img_res,
+            text_result=txt_res,
+            weight_image=item.weight_image,
+            weight_text=item.weight_text
+        )
+
+        score = fused["authenticity_score"]
+        status = fused["status"]
+        scores.append(score)
+
+        if status == "AUTHENTIC":
+            auth_count += 1
+        elif status == "SUSPICIOUS":
+            susp_count += 1
+        else:
+            forged_count += 1
+
+        results.append({
+            "case_id": item.case_id,
+            "verification": fused
+        })
+
+    avg_score = round(float(sum(scores) / len(scores)), 2) if scores else 0.0
+
+    return {
+        "total_cases": len(payload.cases),
+        "authentic_count": auth_count,
+        "suspicious_count": susp_count,
+        "forged_count": forged_count,
+        "average_score": avg_score,
+        "results": results
+    }
+

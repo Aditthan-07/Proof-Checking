@@ -1,4 +1,4 @@
-﻿from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict, Any
 from pydantic import BaseModel, Field
 
 
@@ -85,3 +85,25 @@ class VerificationResponse(BaseModel):
     image_forensics: ImageForensicsResponse
     text_forensics: TextForensicsResponse
     explanation: ExplanationResponse
+
+
+class BatchCaseItem(BaseModel):
+    case_id: str
+    image_b64: Optional[str] = None
+    statements: List[str]
+    weight_image: float = 0.5
+    weight_text: float = 0.5
+
+
+class BatchVerificationRequest(BaseModel):
+    cases: List[BatchCaseItem]
+
+
+class BatchVerificationResponse(BaseModel):
+    total_cases: int
+    authentic_count: int
+    suspicious_count: int
+    forged_count: int
+    average_score: float
+    results: List[Dict[str, Any]]
+
