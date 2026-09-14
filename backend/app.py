@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.image_model import detector as image_detector
 from backend.text_model import checker as text_checker
 from backend.fusion import fusion_engine
+from backend.report_generator import report_generator
 from backend import schemas
 
 app = FastAPI(
@@ -198,3 +199,19 @@ async def verify_evidence_json(payload: schemas.VerificationRequestJson):
         weight_text=payload.weight_text
     )
     return JSONResponse(content=fusion_result)
+
+
+@app.post("/api/export-report")
+async def export_forensic_report(
+    verification_data: dict,
+    case_name: str = "Forensic Verification Examination",
+    format: str = "json"
+):
+    """
+    Exports verification results as a certified digital forensics report (JSON or Markdown).
+    """
+    report = report_generator.generate_case_report(verification_data, case_name=case_name)
+    if format.lower() == "markdown":
+        md = report_generator.generate_markdown_summary(report)
+        return {"report_id": report["case_metadata"]["report_id"], "format": "markdown", "content": md}
+    return JSONResponse(content=report)
