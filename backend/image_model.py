@@ -6,6 +6,7 @@ import torch
 import torch.nn as nn
 import torchvision.models as models
 import torchvision.transforms as transforms
+from backend.metadata_forensics import metadata_extractor
 
 
 class ELAForensicModel(nn.Module):
@@ -165,6 +166,8 @@ class ImageForgeryDetector:
                 f"consistent with an authentic un-spliced photograph."
             )
 
+        meta_forensics = metadata_extractor.analyze_metadata(image_bytes)
+
         return {
             "tamper_probability": round(tamper_prob, 4),
             "is_tampered": is_tampered,
@@ -175,6 +178,7 @@ class ImageForgeryDetector:
                 "max_residual": round(max_residual, 2),
                 "anomaly_area_pct": round(min(100.0, block_cv * 35.0), 2)
             },
+            "metadata_forensics": meta_forensics,
             "verdict": verdict,
             "details": details,
             "ela_image_b64": f"data:image/png;base64,{ela_b64}"

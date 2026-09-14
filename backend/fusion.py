@@ -114,6 +114,14 @@ class ForensicFusionEngine:
                 "Image Error Level Analysis (ELA) shows uniform compression residuals consistent with an unmodified original photo."
             )
 
+        # Check Forensic Metadata Signature
+        meta_info = image_result.get("metadata_forensics", {})
+        if meta_info.get("software_editing_detected"):
+            sw_name = meta_info.get("software_signature", "Editing Software")
+            key_reasons.append(
+                f"Forensic Metadata Alert: File metadata contains digital editing signature ({sw_name})."
+            )
+
         # Check Text Modality Trigger
         if s_inconsistent > 0.40:
             triggering_modalities.append("Text Statement Contradiction (Modality 2)")
