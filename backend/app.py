@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.image_model import detector as image_detector
 from backend.text_model import checker as text_checker
 from backend.fusion import fusion_engine
+from backend import schemas
 
 app = FastAPI(
     title="Proof Checking in Deep Learning - Forensic Evidence Verifier",
@@ -48,12 +49,12 @@ async def get_index():
     return "<h1>Proof Checking in Deep Learning API</h1><p>Frontend index.html not found. Access API documentation at <a href='/docs'>/docs</a>.</p>"
 
 
-@app.get("/api/health")
+@app.get("/api/health", response_model=schemas.HealthResponse)
 async def health_check():
     return {"status": "online", "system": "Digital Forensics Multi-Modal Verifier"}
 
 
-@app.get("/api/presets")
+@app.get("/api/presets", response_model=schemas.PresetsResponse)
 async def get_presets():
     """
     Returns pre-packaged forensic case presets for one-click testing during project demos/vivas.
@@ -167,4 +168,33 @@ async def verify_evidence(
         weight_text=weight_text
     )
 
+    return JSONResponse(content=fusion_result)
+
+
+@app.post("/api/verify-json", response_model=schemas.VerificationResponse)
+async def verify_evidence_json(payload: schemas.VerificationRequestJson):
+    """
+    JSON-based verification endpoint for direct programmatic API integration.
+    """
+    if not payload.image_b64:
+        raise HTTPException(status_code=400, detail="An evidence image Base64 string is required.")
+    try:
+        raw_b64 = payload.image_b64
+        if "," in raw_b64:
+            raw_b64 = raw_b64.split(",")[1]
+        image_bytes = base64.b64decode(raw_b64)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Invalid Base64 image payload: {str(e)}")
+
+    if len(payload.statements) < 2:
+        raise HTTPException(status_code=400, detail="At least 2 suspect statements are required.")
+
+    image_analysis = image_detector.analyze_image(image_bytes)
+    text_analysis = text_checker.analyze_statements(payload.statements)
+    fusion_result = fusion_engine.fuse_evidence(
+        image_result=image_analysis,
+        text_result=text_analysis,
+        weight_image=payload.weight_image,
+        weight_text=payload.weight_text
+    )
     return JSONResponse(content=fusion_result)
