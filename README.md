@@ -274,3 +274,42 @@ python cli.py \
   --case-name "Incident-2026-Case-401" \
   --export report_case_401.md
 ```
+
+
+---
+
+## API Reference
+
+Interactive Swagger API documentation is available at `http://localhost:8000/docs` when the server is running.
+
+| Method | Endpoint | Description | Payload Format |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Health status and readiness check | None |
+| `GET` | `/api/presets` | Retrieves pre-packaged test cases with sample data | None |
+| `POST` | `/api/verify` | Multi-modal verification endpoint | Multipart Form Data (`file`, `statements`, weights) |
+| `POST` | `/api/verify-json` | Programmatic verification endpoint | Application JSON (`image_b64`, `statements`, weights) |
+| `POST` | `/api/batch-verify` | Batch verification and triage analysis | Application JSON (List of forensic cases) |
+| `POST` | `/api/export-report` | Generates certified case report | Application JSON (`verification_data`, format) |
+
+---
+
+## Testing & Quality Assurance
+
+The repository includes a comprehensive test suite covering unit logic, integration pipelines, and API schemas:
+
+```bash
+# 1. Environment & accelerator validation
+python scripts/verify_env.py
+
+# 2. Forensic module unit tests (metadata forensics & report generation)
+python tests/test_forensic_modules.py
+
+# 3. End-to-end multi-modal pipeline tests
+python tests/test_pipeline.py
+
+# 4. FastAPI endpoint integration tests
+python tests/test_api_endpoints.py
+
+# 5. CLI sanity check
+python cli.py --help
+```
