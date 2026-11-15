@@ -150,3 +150,44 @@ Proof-Checking/
 ├── README.md                    # System documentation and architecture guide
 └── requirements.txt             # Production and testing dependencies
 ```
+
+
+---
+
+## Getting Started
+
+### Prerequisites
+- **Python**: Version `3.10` or higher (`3.11` recommended)
+- **Package Manager**: `pip`
+- **Optional**: Docker and Docker Compose (for containerized execution)
+
+### Installation & Environment Setup
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Aditthan-07/Proof-Checking.git
+   cd Proof-Checking
+   ```
+
+2. **Create and activate a virtual environment**:
+   - **Linux / macOS**:
+     ```bash
+     python3 -m venv .venv
+     source .venv/bin/activate
+     ```
+   - **Windows (PowerShell)**:
+     ```powershell
+     python -m venv .venv
+     .\.venv\Scripts\Activate.ps1
+     ```
+
+3. **Install dependencies**:
+   ```bash
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+4. **Verify environment and accelerator configuration**:
+   ```bash
+   python scripts/verify_env.py
+   ```
