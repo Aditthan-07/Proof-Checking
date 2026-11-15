@@ -211,3 +211,33 @@ The system uses a centralized configuration manager (`backend/config.py`) that c
 | `DEFAULT_WEIGHT_TEXT` | `0.5` | Default fusion weighting assigned to text modality |
 | `TEXT_MODEL_NAME` | `all-MiniLM-L6-v2` | SentenceTransformer model identifier |
 | `CORS_ORIGINS` | `*` | Comma-separated list of permitted CORS origins |
+
+
+### Running the Web Dashboard
+
+1. **Start the FastAPI application**:
+   ```bash
+   uvicorn backend.app:app --host 127.0.0.1 --port 8000 --reload
+   ```
+
+2. **Access the user interface**:
+   Navigate to `http://localhost:8000` in your web browser.
+   - **Interactive Case Presets**: Select one-click verification cases (`Case #101`, `Case #204`, `Case #309`) for rapid demonstrations.
+   - **Custom Evidence Analysis**: Upload custom evidence files and enter witness/suspect statements to run live checks.
+   - **Audit Export**: Click **Export Forensic Report** to download the verified report in JSON or Markdown format.
+
+### Running with Docker
+
+Run the entire application in an isolated container without local environment configuration:
+
+- **Using Docker Compose**:
+  ```bash
+  docker-compose up --build
+  ```
+
+- **Using Docker CLI**:
+  ```bash
+  docker build -t proof-checking .
+  docker run -d -p 8000:8000 --name proof_checking_app proof-checking
+  ```
+  The dashboard will be available at `http://localhost:8000`.
