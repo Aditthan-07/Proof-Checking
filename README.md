@@ -241,3 +241,36 @@ Run the entire application in an isolated container without local environment co
   docker run -d -p 8000:8000 --name proof_checking_app proof-checking
   ```
   The dashboard will be available at `http://localhost:8000`.
+
+
+---
+
+## Command-Line Interface (CLI)
+
+The repository includes a standalone CLI tool (`cli.py`) for automated forensic processing, terminal inspections, and script integration:
+
+```bash
+python cli.py --image <PATH_TO_IMAGE> --statement "<STMT_1>" --statement "<STMT_2>" [OPTIONS]
+```
+
+### CLI Parameters
+
+| Flag | Shorthand | Type | Description |
+| :--- | :--- | :--- | :--- |
+| `--image` | `-i` | String | Path to evidence image file (Required) |
+| `--statement` | `-s` | String | Witness or suspect statement text (Required, min. 2) |
+| `--weight-image` | `-wi` | Float | Relative weight for image analysis (Default: `0.5`) |
+| `--weight-text` | `-wt` | Float | Relative weight for text analysis (Default: `0.5`) |
+| `--case-name` | | String | Case identifier for report metadata (Default: `CLI Investigation Case`) |
+| `--export` | `-o` | String | Destination file path to save forensic report (`.json` or `.md`) |
+
+### Example CLI Execution
+
+```bash
+python cli.py \
+  --image sample_data/spliced_crime_scene.jpg \
+  --statement "I was never present at the parking structure on August 25th." \
+  --statement "The suspect was clearly visible placing the green container near the parking column." \
+  --case-name "Incident-2026-Case-401" \
+  --export report_case_401.md
+```
