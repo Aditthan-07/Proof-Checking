@@ -108,3 +108,45 @@ In legal investigations, insurance triage, and digital forensics, verifying evid
 | **Frontend Dashboard** | HTML5, CSS3 (Forensic Dark Theme), Modern ES6+ JavaScript |
 | **DevOps & Containerization** | Docker, Docker Compose, GitHub Actions CI |
 | **Forensic Utilities & CLI** | Argparse, Hashlib (SHA-256 / MD5), ExifTags |
+
+
+---
+
+## Project Structure
+
+```
+Proof-Checking/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                # Automated CI pipeline (lint, unit & API tests)
+├── backend/
+│   ├── app.py                   # FastAPI application, routing, and endpoint handlers
+│   ├── config.py                # Centralized environment configuration and settings
+│   ├── fusion.py                # Multi-modal fusion scoring and explanation engine
+│   ├── image_model.py           # ELA pre-processor and PyTorch ResNet18 classifier
+│   ├── metadata_forensics.py    # EXIF extractor, software fingerprinting, hash auditing
+│   ├── report_generator.py      # Forensic audit report generation (JSON / Markdown)
+│   ├── schemas.py               # Pydantic data schemas for request/response validation
+│   └── text_model.py            # SentenceTransformers cross-consistency and contradiction model
+├── frontend/
+│   ├── app.js                   # UI logic, API client, animated gauge, and ELA rendering
+│   ├── index.html               # Forensic dashboard layout and preset demo cases
+│   └── style.css                # Professional cyber-forensic dark styling
+├── sample_data/
+│   ├── authentic_accident.jpg   # Sample baseline authentic image
+│   ├── create_sample_data.py    # Script generating synthetic authentic and spliced test images
+│   └── spliced_crime_scene.jpg  # Sample spliced image with compression anomalies
+├── scripts/
+│   └── verify_env.py            # Environment, PyTorch, and accelerator diagnostic script
+├── tests/
+│   ├── test_api_endpoints.py    # FastAPI endpoint integration and payload validation tests
+│   ├── test_forensic_modules.py # Unit tests for metadata forensics and report generation
+│   └── test_pipeline.py         # End-to-end multi-modal pipeline verification tests
+├── .dockerignore
+├── .gitignore
+├── cli.py                       # Standalone CLI interface for terminal verification
+├── docker-compose.yml           # Container orchestration configuration
+├── Dockerfile                   # Production container image configuration
+├── README.md                    # System documentation and architecture guide
+└── requirements.txt             # Production and testing dependencies
+```
