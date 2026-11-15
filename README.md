@@ -67,3 +67,9 @@ In legal investigations, insurance triage, and digital forensics, verifying evid
 - **Error Level Analysis (ELA)**: Recompresses input images at a baseline JPEG quality factor (default: `90%`) and computes amplified pixel difference residuals ($\text{residual} = |I_{\text{original}} - I_{\text{recompressed}}| \times \text{scale}$). Spliced elements or cloned regions exhibit divergent compression error levels compared to original background regions.
 - **Deep Learning Classification**: Employs a fine-tuned PyTorch ResNet18 convolutional neural network configured to classify compression residual patterns, yielding a tamper probability ($P_{\text{tamper}} \in [0.0, 1.0]$).
 - **Spatial Block Discrepancy & Heatmaps**: Analyzes localized $8 \times 8$ grid coefficient variance and generates base64-encoded visual heatmaps highlighting suspicious, high-variance regions for direct dashboard inspection.
+
+
+### 2. Text Statement Cross-Consistency Engine
+- **Dense Vector Embeddings**: Utilizes the `all-MiniLM-L6-v2` SentenceTransformer architecture to encode two or more witness/suspect statements into dense 384-dimensional semantic vector representations.
+- **Pairwise Cosine Similarity**: Computes cross-statement cosine similarity matrices to quantitatively assess mutual semantic alignment across all submitted testimonies.
+- **Contradiction & Negation Detection**: Implements lexical polarity and negation pattern detection (`not`, `never`, `wasn't`, `denied`, etc.) that applies semantic contradiction penalties when statements exhibit high lexical overlap but inverted logical truth values.
