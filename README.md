@@ -57,3 +57,13 @@ In legal investigations, insurance triage, and digital forensics, verifying evid
           |  (Interactive UI)  |  |   Automation Endpt |  |  (JSON / Markdown) |
           +--------------------+  +--------------------+  +--------------------+
 ```
+
+
+---
+
+## Key Features
+
+### 1. Image Forgery Detection (ELA + ResNet18 CNN)
+- **Error Level Analysis (ELA)**: Recompresses input images at a baseline JPEG quality factor (default: `90%`) and computes amplified pixel difference residuals ($\text{residual} = |I_{\text{original}} - I_{\text{recompressed}}| \times \text{scale}$). Spliced elements or cloned regions exhibit divergent compression error levels compared to original background regions.
+- **Deep Learning Classification**: Employs a fine-tuned PyTorch ResNet18 convolutional neural network configured to classify compression residual patterns, yielding a tamper probability ($P_{\text{tamper}} \in [0.0, 1.0]$).
+- **Spatial Block Discrepancy & Heatmaps**: Analyzes localized $8 \times 8$ grid coefficient variance and generates base64-encoded visual heatmaps highlighting suspicious, high-variance regions for direct dashboard inspection.
