@@ -79,3 +79,13 @@ In legal investigations, insurance triage, and digital forensics, verifying evid
 - **EXIF Header Inspection**: Extracts camera make/model, original acquisition timestamps (`DateTimeOriginal`), and capture parameters to verify physical hardware provenance.
 - **Editing Software Fingerprinting**: Scans metadata software fields against known editing signatures (`Photoshop`, `GIMP`, `Lightroom`, `Canva`, `Snapseed`, `Pixelmator`) to flag post-capture tampering.
 - **Cryptographic Hashes**: Computes SHA-256 and MD5 integrity hashes on all ingested evidence payloads to ensure chain of custody integrity suitable for forensic audit readiness.
+
+
+### 4. Multi-Modal Fusion Engine & Scoring
+- **Dynamic Weighted Fusion**: Combines image tamper probability ($P_{\text{tamper}}$) and text inconsistency score ($S_{\text{text}}$) using user-configurable weights ($w_{\text{img}}, w_{\text{txt}}$):
+  $$\text{Authenticity Score} = \max\left(0.0, \min\left(100.0, \left(1.0 - \left(w_{\text{img}} \cdot P_{\text{tamper}} + w_{\text{txt}} \cdot S_{\text{text}}\right)\right) \times 100\%\right)\right)$$
+- **Tri-State Verdict Classification**:
+  - **Authentic ($\ge 80\%$)**: High evidence consistency; accepted for processing.
+  - **Suspicious ($50\% - 79\%$)**: Anomalies detected; flagged for secondary manual forensic inspection.
+  - **Forged / Inconsistent ($< 50\%$)**: High tampering probability or severe testimonial contradictions; rejected.
+- **Automated Diagnostic Findings**: Translates numerical metrics into plain-English forensic findings highlighting the root cause of flags and actionable investigator recommendations.
