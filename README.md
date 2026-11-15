@@ -313,3 +313,10 @@ python tests/test_api_endpoints.py
 # 5. CLI sanity check
 python cli.py --help
 ```
+
+
+---
+
+## License
+
+This project is open-source and distributed under the MIT License.
