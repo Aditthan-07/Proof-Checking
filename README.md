@@ -73,3 +73,9 @@ In legal investigations, insurance triage, and digital forensics, verifying evid
 - **Dense Vector Embeddings**: Utilizes the `all-MiniLM-L6-v2` SentenceTransformer architecture to encode two or more witness/suspect statements into dense 384-dimensional semantic vector representations.
 - **Pairwise Cosine Similarity**: Computes cross-statement cosine similarity matrices to quantitatively assess mutual semantic alignment across all submitted testimonies.
 - **Contradiction & Negation Detection**: Implements lexical polarity and negation pattern detection (`not`, `never`, `wasn't`, `denied`, etc.) that applies semantic contradiction penalties when statements exhibit high lexical overlap but inverted logical truth values.
+
+
+### 3. Metadata Forensics & Cryptographic Chain of Custody
+- **EXIF Header Inspection**: Extracts camera make/model, original acquisition timestamps (`DateTimeOriginal`), and capture parameters to verify physical hardware provenance.
+- **Editing Software Fingerprinting**: Scans metadata software fields against known editing signatures (`Photoshop`, `GIMP`, `Lightroom`, `Canva`, `Snapseed`, `Pixelmator`) to flag post-capture tampering.
+- **Cryptographic Hashes**: Computes SHA-256 and MD5 integrity hashes on all ingested evidence payloads to ensure chain of custody integrity suitable for forensic audit readiness.
