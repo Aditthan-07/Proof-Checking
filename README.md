@@ -89,3 +89,8 @@ In legal investigations, insurance triage, and digital forensics, verifying evid
   - **Suspicious ($50\% - 79\%$)**: Anomalies detected; flagged for secondary manual forensic inspection.
   - **Forged / Inconsistent ($< 50\%$)**: High tampering probability or severe testimonial contradictions; rejected.
 - **Automated Diagnostic Findings**: Translates numerical metrics into plain-English forensic findings highlighting the root cause of flags and actionable investigator recommendations.
+
+
+### 5. Forensic Reporting & Batch Triage
+- **Exportable Case Reports**: Generates structured, timestamped audit reports in JSON and printable Markdown formats featuring unique report IDs, SHA-256 evidence hashes, modular breakdowns, and chain of custody metadata.
+- **High-Throughput Batch Triage**: Provides a dedicated batch verification endpoint (`/api/batch-verify`) capable of evaluating multiple forensic cases in a single payload, generating comparative metrics (total cases, triage distributions, and mean score).
