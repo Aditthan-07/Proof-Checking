@@ -94,3 +94,17 @@ In legal investigations, insurance triage, and digital forensics, verifying evid
 ### 5. Forensic Reporting & Batch Triage
 - **Exportable Case Reports**: Generates structured, timestamped audit reports in JSON and printable Markdown formats featuring unique report IDs, SHA-256 evidence hashes, modular breakdowns, and chain of custody metadata.
 - **High-Throughput Batch Triage**: Provides a dedicated batch verification endpoint (`/api/batch-verify`) capable of evaluating multiple forensic cases in a single payload, generating comparative metrics (total cases, triage distributions, and mean score).
+
+
+---
+
+## Tech Stack
+
+| Domain | Technologies |
+| :--- | :--- |
+| **Backend Framework** | FastAPI, Uvicorn, Pydantic, Python-Multipart |
+| **Computer Vision & Deep Learning** | PyTorch, Torchvision (ResNet18), Pillow, OpenCV, NumPy |
+| **Natural Language Processing** | SentenceTransformers (`all-MiniLM-L6-v2`), Scikit-Learn |
+| **Frontend Dashboard** | HTML5, CSS3 (Forensic Dark Theme), Modern ES6+ JavaScript |
+| **DevOps & Containerization** | Docker, Docker Compose, GitHub Actions CI |
+| **Forensic Utilities & CLI** | Argparse, Hashlib (SHA-256 / MD5), ExifTags |
