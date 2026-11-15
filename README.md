@@ -191,3 +191,23 @@ Proof-Checking/
    ```bash
    python scripts/verify_env.py
    ```
+
+
+### Configuration
+
+The system uses a centralized configuration manager (`backend/config.py`) that can be tailored using environment variables:
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `PORT` | `8000` | Application server port |
+| `ELA_QUALITY` | `90` | Recompression quality factor for Error Level Analysis |
+| `ELA_SCALE` | `20.0` | Multiplier scale factor for error residual amplification |
+| `GRID_SIZE` | `8` | Dimension of spatial analysis blocks ($8 \times 8$) |
+| `TAMPER_THRESHOLD` | `0.45` | Probability threshold for flagging image tampering |
+| `INCONSISTENCY_THRESHOLD`| `0.40` | Threshold for flagging testimonial inconsistency |
+| `AUTHENTIC_THRESHOLD` | `80.0` | Minimum score for `AUTHENTIC` status classification |
+| `SUSPICIOUS_THRESHOLD` | `50.0` | Minimum score for `SUSPICIOUS` status classification |
+| `DEFAULT_WEIGHT_IMAGE` | `0.5` | Default fusion weighting assigned to image modality |
+| `DEFAULT_WEIGHT_TEXT` | `0.5` | Default fusion weighting assigned to text modality |
+| `TEXT_MODEL_NAME` | `all-MiniLM-L6-v2` | SentenceTransformer model identifier |
+| `CORS_ORIGINS` | `*` | Comma-separated list of permitted CORS origins |
