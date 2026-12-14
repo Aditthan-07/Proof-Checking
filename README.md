@@ -1,5 +1,9 @@
 # Proof Checking in Deep Learning: Digital Forensics Evidence Verification
 
+[![CI](https://github.com/Aditthan-07/Proof-Checking/actions/workflows/ci.yml/badge.svg)](https://github.com/Aditthan-07/Proof-Checking/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+
 > A multi-modal digital forensics system that verifies evidence integrity by fusing Error Level Analysis (ELA) with PyTorch deep learning and SentenceTransformer semantic consistency checking into an automated authenticity audit.
 
 
