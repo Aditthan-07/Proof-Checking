@@ -16,8 +16,9 @@ def test_metadata_hashes():
     expected_md5 = hashlib.md5(data).hexdigest()
 
     res = metadata_extractor.compute_hashes(data)
-    assert res["sha256"] == expected_sha256
-    assert res["md5"] == expected_md5
+    res_repeat = metadata_extractor.compute_hashes(data)
+    assert res["sha256"] == expected_sha256 == res_repeat["sha256"]
+    assert res["md5"] == expected_md5 == res_repeat["md5"]
     assert res["byte_size"] == len(data)
     print("[OK] metadata hashes test passed")
 
