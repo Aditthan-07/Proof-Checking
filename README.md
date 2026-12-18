@@ -316,6 +316,9 @@ python tests/test_api_endpoints.py
 
 # 5. CLI sanity check
 python cli.py --help
+
+# 6. Full automated pytest run
+python -m pytest tests -v
 ```
 
 
