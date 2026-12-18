@@ -78,6 +78,22 @@ def test_report_generation():
     print("[OK] report generator test passed")
 
 
+def test_fusion_score_clamping_and_negative_weights():
+    from backend.fusion import ForensicFusionEngine
+
+    engine = ForensicFusionEngine()
+    res = engine.fuse_evidence(
+        image_result={"tamper_probability": 1.8},
+        text_result={"inconsistency_score": -0.4},
+        weight_image=-1.0,
+        weight_text=-2.0,
+    )
+    assert res["weights_used"] == {"image_weight": 0.5, "text_weight": 0.5}
+    assert res["modality_breakdown"]["image_tamper_risk_pct"] == 100.0
+    assert res["modality_breakdown"]["text_inconsistency_risk_pct"] == 0.0
+    assert 0.0 <= res["authenticity_score"] <= 100.0
+
+
 if __name__ == "__main__":
     test_metadata_hashes()
     test_metadata_sample_image()
