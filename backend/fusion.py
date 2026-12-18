@@ -21,8 +21,8 @@ class ForensicFusionEngine:
         """
         Executes weighted multi-modal evidence fusion.
         """
-        w_img = weight_image if weight_image is not None else self.default_weight_image
-        w_txt = weight_text if weight_text is not None else self.default_weight_text
+        w_img = max(0.0, float(weight_image if weight_image is not None else self.default_weight_image))
+        w_txt = max(0.0, float(weight_text if weight_text is not None else self.default_weight_text))
 
         # Normalize weights so they sum to 1.0
         total_w = w_img + w_txt
@@ -31,9 +31,9 @@ class ForensicFusionEngine:
         else:
             w_img, w_txt = w_img / total_w, w_txt / total_w
 
-        # Extract risk metrics
-        p_tamper = image_result.get("tamper_probability", 0.5)
-        s_inconsistent = text_result.get("inconsistency_score", 0.5)
+        # Extract risk metrics and clamp safely to [0.0, 1.0]
+        p_tamper = max(0.0, min(1.0, float(image_result.get("tamper_probability", 0.5))))
+        s_inconsistent = max(0.0, min(1.0, float(text_result.get("inconsistency_score", 0.5))))
 
         # Combined Risk Score (0.0 = completely authentic, 1.0 = completely forged/inconsistent)
         combined_risk = (w_img * p_tamper) + (w_txt * s_inconsistent)
